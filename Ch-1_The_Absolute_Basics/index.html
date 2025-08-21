@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch-1 The Absolute Basics</title>
+    <script src="https://unpkg.com/vue@3"></script>
+</head>
+<body>
+    
+    
+
+    <div id="app">
+        <p>
+            <input type="text" v-model="message">
+        </p>
+        <p>
+
+        </p>
+            {{ message }} {{ (message.length) }}
+        </p>
+    </div>
+
+
+    <!-- This script initializes a Vue application and binds it to the #app element. -->
+    <script>
+        Vue.createApp({
+            data(){
+                return {
+                    message: 'Hello, Vue!'
+                };
+            },
+
+            mounted() {
+                setInterval(() => {
+                    this.message = 'Changed after 3 seconds';
+                }, 3000);
+            }
+        }).mount('#app');
+    </script>
+
+</body>
+</html>
